@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0A1F44">
+  <title>سياسة الخصوصية — الخيرة القرآنية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --blue-deep:  #05101F;
+      --blue-dark:  #0A1F44;
+      --blue-mid:   #1A4280;
+      --blue-light: #4A90E2;
+      --gold:       #C9A961;
+      --gold-soft:  #E8D5A0;
+      --gold-deep:  #A08240;
+      --cream:      #FAF6EE;
+      --paper:      #FFFFFF;
+      --ink:        #1A2A3E;
+      --muted:      #6A7588;
+      --border:     rgba(10, 31, 68, 0.08);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --cream:  #07111F;
+        --paper:  #0E1F38;
+        --ink:    #F0F4FA;
+        --muted:  #8FA0B8;
+        --border: rgba(255, 255, 255, 0.08);
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, 'SF Pro Arabic', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.85;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 24px 16px 60px;
+      position: relative;
+    }
+
+    /* زخرفة هندسية إسلامية ناعمة في الخلفية */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(circle at 20% 10%, rgba(201, 169, 97, 0.04) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 90%, rgba(26, 66, 128, 0.04) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ━━ Hero — البطاقة العلوية ━━ */
+    .hero {
+      background: linear-gradient(135deg, var(--blue-mid), var(--blue-dark) 60%, var(--blue-deep));
+      border-radius: 28px;
+      padding: 36px 28px 32px;
+      color: #fff;
+      text-align: center;
+      box-shadow: 0 14px 40px rgba(10, 31, 68, 0.18);
+      border: 1px solid rgba(201, 169, 97, 0.30);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: -50%; right: -30%;
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, rgba(201, 169, 97, 0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      opacity: 0.85;
+    }
+
+    .ornament .dot {
+      width: 4px; height: 4px;
+      background: var(--gold);
+      border-radius: 50%;
+    }
+
+    .ornament .line {
+      width: 44px; height: 0.6px;
+      background: var(--gold);
+      opacity: 0.55;
+    }
+
+    .ornament .star {
+      color: var(--gold);
+      font-size: 9px;
+    }
+
+    .hero h1 {
+      font-family: 'Amiri', serif;
+      font-size: clamp(22px, 4.8vw, 30px);
+      font-weight: 700;
+      margin-bottom: 6px;
+      letter-spacing: 0.2px;
+    }
+
+    .hero .subtitle {
+      font-size: 13px;
+      color: var(--gold-soft);
+      opacity: 0.92;
+      letter-spacing: 0.4px;
+    }
+
+    .hero .app-name {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 6px 16px;
+      background: rgba(201, 169, 97, 0.14);
+      border: 1px solid rgba(201, 169, 97, 0.30);
+      border-radius: 999px;
+      color: var(--gold-soft);
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    /* ━━ Cards ━━ */
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px 24px;
+      margin-top: 18px;
+      box-shadow: 0 4px 18px rgba(10, 31, 68, 0.05);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .card { box-shadow: none; }
+    }
+
+    .intro {
+      background: linear-gradient(135deg,
+        rgba(201, 169, 97, 0.05),
+        rgba(74, 144, 226, 0.04));
+    }
+
+    .intro p {
+      font-size: 15px;
+      color: var(--ink);
+      line-height: 2;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 14px;
+    }
+
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      background: rgba(201, 169, 97, 0.10);
+      border: 1px solid rgba(201, 169, 97, 0.22);
+      border-radius: 999px;
+      color: var(--gold-deep);
+      font-size: 11.5px;
+      font-weight: 500;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .meta-chip { color: var(--gold-soft); }
+    }
+
+    /* ━━ Sections ━━ */
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Amiri', serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--blue-dark);
+      margin-bottom: 14px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .section-title { color: var(--gold-soft); }
+    }
+
+    .section-title .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px; height: 28px;
+      background: linear-gradient(135deg, var(--gold-soft), var(--gold), var(--gold-deep));
+      color: #fff;
+      border-radius: 50%;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(201, 169, 97, 0.32);
+    }
+
+    .section p {
+      color: var(--ink);
+      font-size: 14.5px;
+      margin-bottom: 10px;
+      opacity: 0.94;
+    }
+
+    .section ul {
+      list-style: none;
+      padding: 0;
+      margin: 12px 0 0;
+    }
+
+    .section li {
+      position: relative;
+      padding: 10px 18px 10px 14px;
+      margin-bottom: 6px;
+      color: var(--ink);
+      font-size: 14px;
+      background: rgba(201, 169, 97, 0.04);
+      border-right: 2px solid var(--gold);
+      border-radius: 0 10px 10px 0;
+    }
+
+    .section li::before {
+      content: '✓';
+      color: var(--gold-deep);
+      font-weight: 700;
+      margin-left: 8px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .section li::before { color: var(--gold); }
+      .section li { background: rgba(201, 169, 97, 0.06); }
+    }
+
+    /* ━━ Contact ━━ */
+    .contact {
+      text-align: center;
+      background: linear-gradient(135deg, var(--blue-dark), var(--blue-mid));
+      color: #fff;
+      padding: 28px 24px;
+    }
+
+    .contact .section-title {
+      color: var(--gold-soft);
+      justify-content: center;
+    }
+
+    .contact p { color: rgba(255,255,255,0.85); }
+
+    .contact a {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 10px 22px;
+      background: linear-gradient(135deg, var(--gold-soft), var(--gold), var(--gold-deep));
+      color: var(--blue-deep);
+      text-decoration: none;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+      box-shadow: 0 4px 14px rgba(201, 169, 97, 0.32);
+      transition: transform 0.15s ease;
+    }
+
+    .contact a:hover { transform: translateY(-1px); }
+
+    /* ━━ Footer ━━ */
+    .footer {
+      text-align: center;
+      margin-top: 28px;
+      padding: 18px 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .footer .divider {
+      display: inline-block;
+      width: 40px; height: 1px;
+      background: var(--gold);
+      opacity: 0.35;
+      margin: 0 auto 10px;
+    }
+
+    .footer strong {
+      color: var(--ink);
+      font-weight: 600;
+      opacity: 0.8;
+    }
+
+    /* English toggle */
+    .lang-switch {
+      position: fixed;
+      top: 18px;
+      left: 18px;
+      z-index: 10;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+
+    [lang="en"] {
+      display: none;
+      direction: ltr;
+      text-align: left;
+    }
+
+    body.show-en [lang="ar"] { display: none; }
+    body.show-en [lang="en"] { display: block; }
+    body.show-en { direction: ltr; }
+    body.show-en .lang-switch::after { content: 'العربية'; }
+    body:not(.show-en) .lang-switch::after { content: 'English'; }
+    .lang-switch span { display: none; }
+  </style>
+</head>
+<body>
+
+  <a href="#" class="lang-switch" onclick="document.body.classList.toggle('show-en'); return false;">
+    <span></span>
+  </a>
+
+  <div class="container">
+
+    <!-- ━━ Hero ━━ -->
+    <div class="hero">
+      <div class="ornament">
+        <span class="dot"></span>
+        <span class="line"></span>
+        <span class="star">✦</span>
+        <span class="line"></span>
+        <span class="dot"></span>
+      </div>
+      <h1 lang="ar">سياسة الخصوصية</h1>
+      <h1 lang="en">Privacy Policy</h1>
+      <div class="subtitle" lang="ar">شفافية كاملة • حماية لخصوصيتك</div>
+      <div class="subtitle" lang="en">Full transparency • Your privacy protected</div>
+      <div class="app-name">الخيرة القرآنية — Al-Khira Al-Quraniya</div>
+    </div>
+
+    <!-- ━━ Arabic Content ━━ -->
+    <div lang="ar">
+
+      <!-- Intro -->
+      <div class="card intro">
+        <p>
+          نحن في تطبيق <strong>الخيرة القرآنية</strong> نحترم خصوصيتك بشكل كامل.
+          هذه السياسة توضح بشفافية كيف يتعامل التطبيق مع بياناتك. بإختصار:
+          <strong>لا نجمع أي بيانات منك على الإطلاق</strong>.
+        </p>
+        <div class="meta">
+          <span class="meta-chip">🔒 بياناتك محلية</span>
+          <span class="meta-chip">📡 يعمل بدون إنترنت</span>
+          <span class="meta-chip">🛡️ لا تتبع</span>
+          <span class="meta-chip">🆓 لا إعلانات</span>
+        </div>
+      </div>
+
+      <!-- Section 1 -->
+      <div class="card section">
+        <h2 class="section-title"><span class="num">1</span> جمع البيانات</h2>
+        <p>
+          تطبيق الخيرة القرآنية <strong>لا يجمع أي بيانات شخصية</strong> من المستخدم.
+          لا يطلب التطبيق:
+        </p>
+        <ul>
+          <li>الاسم أو البريد الإلكتروني أو رقم الهاتف</li>
+          <li>الموقع الجغرافي</li>
+          <li>قائمة جهات الاتصال</li>
+          <li>الصور أو الفيديوهات</li>
+          <li>أي معلومات تعريفية أخرى</li>
+        </ul>
+      </div>
+
+      <!-- Section 2 -->
+      <div class="card section">
+        <h2 class="section-title"><span class="num">2</span> تخزين البيانات</h2>
+        <p>
+          جميع البيانات المتعلقة باستخدامك للتطبيق — مثل سجل الاستخارة والملاحظات
+          الشخصية والإعدادات — <strong>محفوظة محلياً على جهازك فقط</strong>
+          باستخدام تقنية SharedPreferences الآمنة من النظام.
+        </p>
+        <ul>
+          <li>لا تُرسل البيانات لأي خادم خارجي</li>
+          <li>لا تُشارك مع أي طرف ثالث</li>
+          <li>عند حذف التطبيق تُحذف جميع البيانات تلقائياً</li>
+        </ul>
+      </div>
+
+      <!-- Section 3 -->
+      <div class="card section">
+        <h2 class="section-title"><span class="num">3</span> الاتصال بالإنترنت</h2>
+        <p>
+          التطبيق يعمل <strong>بدون أي اتصال بالإنترنت</strong>. جميع نتائج
+          الاستخارة والآيات القرآنية مدمجة داخل التطبيق ولا تُحمَّل من أي مصدر
+          خارجي.
+        </p>
+      </div>
+
+      <!-- Section 4 -->
+      <div class="card section">
+        <h2 class="section-title"><span class="num">4</span> الأذونات المطلوبة</h2>
+        <p>التطبيق يطلب الأذونات الضرورية فقط:</p>
+        <ul>
+          <li><strong>الاهتزاز (Vibration):</strong> للتأثيرات اللمسية عند الضغط على الأزرار</li>
+          <li><strong>المشاركة (Share):</strong> فقط عند ضغط زر "مشاركة النتيجة"</li>
+        </ul>
+        <p style="margin-top:12px">
+          التطبيق <strong>لا يستخدم</strong> الكاميرا، الميكروفون، التخزين الخارجي،
+          أو أي صلاحيات حساسة.
+        </p>
+      </div>
+
+      <!-- Section 5 -->
+      <div class="card section">
+        <h2 class="section-title"><span class="num">5</span> الأطفال</h2>
+        <p>
+          التطبيق مناسب لجميع الأعمار (4+) ولا يحتوي على محتوى غير لائق.
+          ولأن التطبيق لا يجمع أي بيانات، فهو آمن تماماً للاستخدام من قِبل الأطفال
+          تحت إشراف ولي الأمر.
+        </p>
+      </div>
+
+      <!-- Section 6 -->
+      <div class="card section">
+        <h2 class="section-title"><span class="num">6</span> الإعلانات والمحتوى الخارجي</h2>
+        <p>
+          التطبيق <strong>خالٍ تماماً من الإعلانات</strong>. لا يستخدم أي خدمات
+          تحليلات (Analytics) أو تتبع (Tracking) أو SDKs خارجية.
+        </p>
+      </div>
+
+      <!-- Section 7 -->
+      <div class="card section">
+        <h2 class="section-title"><span class="num">7</span> النصوص الدينية</h2>
+        <p>
+          النصوص القرآنية والاستخارات الواردة في التطبيق هي بتوجيه سماحة آية الله
+          العظمى السيد محمد تقي المدرسي (دام ظله). التطبيق وسيلة تنظيمية فقط،
+          والمرجعية في الأحكام الشرعية تبقى للعالم أو الفقيه المختص.
+        </p>
+      </div>
+
+      <!-- Section 8 -->
+      <div class="card section">
+        <h2 class="section-title"><span class="num">8</span> تحديثات السياسة</h2>
+        <p>
+          قد نُحدّث هذه السياسة من وقت لآخر. أي تحديث جوهري سيُعلَن عنه داخل
+          التطبيق. التاريخ في الأسفل يُظهر آخر تحديث.
+        </p>
+      </div>
+
+      <!-- Contact -->
+      <div class="card contact">
+        <h2 class="section-title"><span class="num">✉️</span> للتواصل</h2>
+        <p>
+          إذا كان لديك أي استفسار أو ملاحظة حول الخصوصية أو التطبيق،
+          لا تتردد في التواصل معنا:
+        </p>
+        <a href="mailto:alsayed1579@gmail.com">alsayed1579@gmail.com</a>
+      </div>
+
+      <!-- Footer -->
+      <div class="footer">
+        <div class="divider"></div>
+        <strong>الخيرة القرآنية</strong> — Native Edition v1.0.0<br>
+        طوّره: Sayed Mohamed Ridha Almosawy<br>
+        آخر تحديث: <span id="last-updated-ar">مايو 2026</span>
+      </div>
+    </div>
+
+    <!-- ━━ English Content ━━ -->
+    <div lang="en">
+
+      <div class="card intro">
+        <p>
+          We at <strong>Al-Khira Al-Quraniya</strong> fully respect your privacy.
+          This policy explains transparently how the app handles your data. In short:
+          <strong>we collect no data from you whatsoever</strong>.
+        </p>
+        <div class="meta">
+          <span class="meta-chip">🔒 Local data only</span>
+          <span class="meta-chip">📡 Works offline</span>
+          <span class="meta-chip">🛡️ No tracking</span>
+          <span class="meta-chip">🆓 No ads</span>
+        </div>
+      </div>
+
+      <div class="card section">
+        <h2 class="section-title"><span class="num">1</span> Data Collection</h2>
+        <p>
+          Al-Khira Al-Quraniya <strong>does not collect any personal data</strong>
+          from users. The app does not request:
+        </p>
+        <ul>
+          <li>Name, email, or phone number</li>
+          <li>Location</li>
+          <li>Contacts</li>
+          <li>Photos or videos</li>
+          <li>Any other identifying information</li>
+        </ul>
+      </div>
+
+      <div class="card section">
+        <h2 class="section-title"><span class="num">2</span> Data Storage</h2>
+        <p>
+          All data related to your use of the app — such as Istikhara history,
+          personal notes, and settings — is <strong>stored locally on your device
+          only</strong>, using the system's secure SharedPreferences.
+        </p>
+        <ul>
+          <li>Data is never sent to any external server</li>
+          <li>Data is never shared with third parties</li>
+          <li>All data is automatically deleted when the app is uninstalled</li>
+        </ul>
+      </div>
+
+      <div class="card section">
+        <h2 class="section-title"><span class="num">3</span> Internet Connection</h2>
+        <p>
+          The app works <strong>without any internet connection</strong>. All
+          Istikhara results and Quranic verses are embedded within the app and
+          are not fetched from any external source.
+        </p>
+      </div>
+
+      <div class="card section">
+        <h2 class="section-title"><span class="num">4</span> Required Permissions</h2>
+        <p>The app requests only necessary permissions:</p>
+        <ul>
+          <li><strong>Vibration:</strong> for haptic feedback on button presses</li>
+          <li><strong>Share:</strong> only when you tap the "Share Result" button</li>
+        </ul>
+        <p style="margin-top:12px">
+          The app <strong>does not use</strong> the camera, microphone, external
+          storage, or any sensitive permissions.
+        </p>
+      </div>
+
+      <div class="card section">
+        <h2 class="section-title"><span class="num">5</span> Children</h2>
+        <p>
+          The app is suitable for all ages (4+) and contains no inappropriate
+          content. Since the app collects no data, it is completely safe for use
+          by children under parental supervision.
+        </p>
+      </div>
+
+      <div class="card section">
+        <h2 class="section-title"><span class="num">6</span> Ads & External Content</h2>
+        <p>
+          The app is <strong>completely free of ads</strong>. It uses no
+          analytics services, tracking, or third-party SDKs.
+        </p>
+      </div>
+
+      <div class="card section">
+        <h2 class="section-title"><span class="num">7</span> Religious Texts</h2>
+        <p>
+          The Quranic verses and Istikhara content in the app are guided by His
+          Eminence Grand Ayatollah Sayyid Mohammad Taqi Al-Modarresi
+          (may his shadow be prolonged). The app is an organizational tool only;
+          religious rulings should be referred to qualified scholars or jurists.
+        </p>
+      </div>
+
+      <div class="card section">
+        <h2 class="section-title"><span class="num">8</span> Policy Updates</h2>
+        <p>
+          We may update this policy from time to time. Any substantial update
+          will be announced within the app. The date below shows the last update.
+        </p>
+      </div>
+
+      <div class="card contact">
+        <h2 class="section-title"><span class="num">✉️</span> Contact</h2>
+        <p>
+          For any inquiries or comments regarding privacy or the app,
+          feel free to contact us:
+        </p>
+        <a href="mailto:alsayed1579@gmail.com">alsayed1579@gmail.com</a>
+      </div>
+
+      <div class="footer">
+        <div class="divider"></div>
+        <strong>Al-Khira Al-Quraniya</strong> — Native Edition v1.0.0<br>
+        Developed by: Sayed Mohamed Ridha Almosawy<br>
+        Last updated: <span id="last-updated-en">May 2026</span>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>
